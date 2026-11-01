@@ -475,17 +475,22 @@ document.getElementById("auth-form").addEventListener("submit", async (event) =>
   }
 });
 
-document.getElementById("logout-button").addEventListener("click", async () => {
+async function logout() {
   try {
     await api("/api/auth/logout", { method: "POST" });
     document.getElementById("auth-form").reset();
     setAuthMode("login");
+    closeMobileMenu();
     showAuth();
   } catch (error) {
     console.error("Gagal keluar dari akun.", error);
     showToast(`Tidak dapat keluar: ${error.message}`);
   }
-});
+}
+
+document.querySelectorAll("[data-logout]").forEach((button) =>
+  button.addEventListener("click", logout));
+document.getElementById("logout-button").addEventListener("click", logout);
 
 document.querySelectorAll("[data-open-transaction]").forEach((button) =>
   button.addEventListener("click", () => {
@@ -510,13 +515,40 @@ document.querySelectorAll("[data-close-modal]").forEach((button) =>
   button.addEventListener("click", closeDialogs));
 
 document.querySelectorAll("[data-view]").forEach((button) =>
-  button.addEventListener("click", () => navigateToView(button.dataset.view)));
+  button.addEventListener("click", () => {
+    navigateToView(button.dataset.view);
+    closeMobileMenu();
+  }));
 
 document.querySelectorAll("[data-view-link]").forEach((button) =>
   button.addEventListener("click", () => {
     navigateToView(button.dataset.viewLink);
+    closeMobileMenu();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }));
+
+function closeMobileMenu() {
+  const shell = document.getElementById("app-shell");
+  const toggle = document.getElementById("mobile-menu-toggle");
+  shell.classList.remove("mobile-menu-open");
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-label", "Buka menu navigasi");
+  toggle.title = "Buka menu navigasi";
+  toggle.innerHTML = materialIcon("menu");
+}
+
+document.getElementById("mobile-menu-toggle").addEventListener("click", (event) => {
+  const toggle = event.currentTarget;
+  const isOpen = document.getElementById("app-shell").classList.toggle("mobile-menu-open");
+  toggle.setAttribute("aria-expanded", String(isOpen));
+  toggle.setAttribute("aria-label", isOpen ? "Tutup menu navigasi" : "Buka menu navigasi");
+  toggle.title = isOpen ? "Tutup menu navigasi" : "Buka menu navigasi";
+  toggle.innerHTML = materialIcon(isOpen ? "close" : "menu");
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeMobileMenu();
+});
 
 document.getElementById("back-button").addEventListener("click", () => {
   if (viewStack.length > 1) window.history.back();

@@ -55,7 +55,7 @@
         </a>
 
         <div class="sidebar-label">MENU UTAMA</div>
-        <nav class="main-nav">
+        <nav class="main-nav" id="primary-navigation">
           <button class="nav-item active" data-view="dashboard" type="button">
             <span class="nav-icon material-symbols-rounded" aria-hidden="true">space_dashboard</span>
             <span>Ringkasan</span>
@@ -95,6 +95,7 @@
             </div>
             <span class="profile-more material-symbols-rounded" aria-hidden="true">settings</span>
           </button>
+          <button class="button button-secondary mobile-logout-button" data-logout type="button">Keluar dari akun</button>
         </div>
       </aside>
 
@@ -104,6 +105,9 @@
             <span class="brand-mark" aria-hidden="true">A</span>
             <span class="brand-name">Acumalaka Tracker<span class="brand-dot">.</span></span>
           </div>
+          <button class="icon-button mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="primary-navigation" aria-expanded="false">
+            <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+          </button>
           <div class="breadcrumb"><span>Workspace</span><span>/</span><strong id="page-breadcrumb">Ringkasan</strong></div>
           <div class="topbar-right">
             <button class="icon-button back-button" id="back-button" type="button" aria-label="Kembali ke halaman sebelumnya" title="Kembali ke halaman sebelumnya" disabled><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span></button>
