@@ -181,14 +181,14 @@ function render() {
   document.getElementById("status-label").textContent = status === "danger" ? "Melebihi batas" : status === "warning" ? "Hati-hati" : "Aman";
   document.querySelector(".remaining-card").className = `summary-card remaining-card ${status === "safe" ? "" : `is-${status}`}`;
   document.getElementById("remaining-caption").textContent = remaining < 0
-    ? `Melebihi batas ${formatMoney(Math.abs(remaining))}`
-    : status === "warning" ? "Pengeluaran mulai mendekati batas" : "Kamu masih punya ruang untuk bulan ini";
+    ? `Melebihi anggaran ${formatMoney(Math.abs(remaining))}`
+    : status === "warning" ? "Pengeluaran mendekati batas anggaran" : "Anggaran tersedia untuk sisa bulan ini";
   const note = document.getElementById("spending-note");
   note.className = `spending-note ${status === "safe" ? "" : status}`;
   document.getElementById("spending-note-text").textContent = status === "danger"
-    ? "Batas bulanan terlewati. Coba tahan pengeluaran yang tidak mendesak, ya."
-    : status === "warning" ? "Pengeluaranmu mulai mendekati batas. Yuk, lebih cermat sampai akhir bulan."
-    : "Kamu masih berada di jalur yang aman. Pertahankan, ya!";
+    ? "Batas anggaran terlampaui. Tinjau pengeluaran bulan ini."
+    : status === "warning" ? "Pengeluaran mendekati batas anggaran."
+    : "Pengeluaran masih dalam batas anggaran.";
   document.getElementById("category-overview").innerHTML = renderCategoryOverview(transactions);
   document.getElementById("category-grid").innerHTML = renderCategoryCards(transactions);
   renderTransactionRows(transactions, "transaction-rows");
@@ -212,7 +212,7 @@ function categoryTotals(transactions) {
 function renderCategoryOverview(transactions) {
   const totals = categoryTotals(transactions).filter((category) => category.total > 0)
     .sort((a, b) => b.total - a.total).slice(0, 4);
-  if (!totals.length) return '<p class="category-empty">Belum ada pengeluaran bulan ini.</p>';
+  if (!totals.length) return '<p class="category-empty">Belum ada pengeluaran per kategori bulan ini.</p>';
   const max = totals[0].total;
   return totals.map((category) => `
     <div class="category-row">
@@ -319,11 +319,11 @@ function syncBudgetInputs() {
 }
 
 const viewDetails = {
-  dashboard: { title: "Ringkasan keuangan", breadcrumb: "Ringkasan", subtitle: "Pantau pengeluaranmu, tetap aman sampai akhir bulan." },
-  transactions: { title: "Riwayat transaksi", breadcrumb: "Transaksi", subtitle: "Semua catatan pengeluaranmu, tersusun rapi." },
-  budget: { title: "Anggaran bulanan", breadcrumb: "Anggaran", subtitle: "Rencanakan pengeluaran agar tetap sesuai kemampuan." },
-  categories: { title: "Kategori pengeluaran", breadcrumb: "Kategori", subtitle: "Lihat rincian pengeluaran berdasarkan kebutuhanmu." },
-  history: { title: "Riwayat bulanan", breadcrumb: "Riwayat", subtitle: "Lihat dan cetak laporan pengeluaran bulan-bulan sebelumnya." },
+  dashboard: { title: "Ringkasan keuangan", breadcrumb: "Ringkasan", subtitle: "Pengeluaran dan batas anggaran bulan berjalan." },
+  transactions: { title: "Transaksi", breadcrumb: "Transaksi", subtitle: "Daftar transaksi pada bulan berjalan." },
+  budget: { title: "Anggaran bulanan", breadcrumb: "Anggaran", subtitle: "Atur batas pengeluaran dan pantau sisa anggaran bulan ini." },
+  categories: { title: "Kategori pengeluaran", breadcrumb: "Kategori", subtitle: "Rincian pengeluaran berdasarkan kategori." },
+  history: { title: "Riwayat bulanan", breadcrumb: "Riwayat", subtitle: "Arsip dan cetak laporan bulan sebelumnya." },
 };
 
 function initializeViewNavigation() {

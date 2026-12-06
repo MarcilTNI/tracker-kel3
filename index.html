@@ -79,18 +79,10 @@
         </nav>
 
         <div class="sidebar-bottom">
-          <div class="sidebar-tip">
-            <span class="tip-sparkle material-symbols-rounded" aria-hidden="true">lightbulb</span>
-            <p class="tip-title">Sedikit demi sedikit</p>
-            <p>Catat pengeluaranmu hari ini, biar akhir bulan tetap tenang.</p>
-            <button type="button" class="tip-action" data-open-transaction>
-              Catat sekarang <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-            </button>
-          </div>
           <button class="profile" id="profile-open" type="button" aria-label="Atur profil">
             <div class="avatar" aria-hidden="true">A</div>
             <div class="profile-copy">
-              <strong>Halo, <span id="profile-name">Alex</span>!</strong>
+              <strong><span id="profile-name">Alex</span></strong>
               <span id="profile-subtitle">Mahasiswa aktif</span>
             </div>
             <span class="profile-more material-symbols-rounded" aria-hidden="true">settings</span>
@@ -124,9 +116,9 @@
         <div class="page-wrap">
           <section class="page-heading">
             <div>
-              <p class="eyebrow" id="greeting">SELAMAT DATANG KEMBALI</p>
+              <p class="eyebrow" id="greeting">Ringkasan bulan ini</p>
               <h1 id="page-title">Ringkasan keuangan</h1>
-              <p class="heading-subtitle" id="page-subtitle">Pantau pengeluaranmu, tetap aman sampai akhir bulan.</p>
+              <p class="heading-subtitle" id="page-subtitle">Pengeluaran dan batas anggaran bulan berjalan.</p>
             </div>
             <button class="button button-primary" type="button" data-open-transaction>
               <span class="button-plus material-symbols-rounded" aria-hidden="true">add</span> Tambah pengeluaran
@@ -137,13 +129,13 @@
             <article class="summary-card budget-card">
               <div class="summary-topline">
                 <div class="summary-icon budget-icon material-symbols-rounded" aria-hidden="true">account_balance_wallet</div>
-                <span class="summary-label">Batas pengeluaran</span>
+                <span class="summary-label">Batas anggaran</span>
                 <button class="button button-secondary budget-edit-button" type="button" data-edit-budget>
                   <span class="material-symbols-rounded" aria-hidden="true">edit</span> Atur batas
                 </button>
               </div>
               <div class="summary-value" id="budget-total">Rp0</div>
-              <div class="summary-foot"><span class="neutral-pill">Anggaran bulanan</span><span class="muted">· bisa kamu ubah</span></div>
+              <div class="summary-foot"><span class="neutral-pill">Anggaran bulanan</span></div>
             </article>
             <article class="summary-card spent-card">
               <div class="summary-topline">
@@ -169,8 +161,8 @@
             <article class="panel spending-panel">
               <div class="panel-heading">
                 <div>
-                  <h2>Ritme pengeluaran</h2>
-                  <p>Seberapa dekat kamu dengan batas bulanan?</p>
+                  <h2>Penggunaan anggaran</h2>
+                  <p>Persentase anggaran yang telah digunakan.</p>
                 </div>
                 <span class="live-tag"><i></i> Bulan ini</span>
               </div>
@@ -198,7 +190,7 @@
               <div class="panel-heading">
                 <div>
                   <h2>Pengeluaran per kategori</h2>
-                  <p>Biar tahu uangmu pergi ke mana</p>
+                  <p>Total pengeluaran untuk tiap kategori.</p>
                 </div>
                 <button class="text-button" type="button" data-view-link="categories">Lihat semua <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></button>
               </div>
@@ -209,8 +201,8 @@
           <section class="panel transactions-panel" id="recent-transactions">
             <div class="panel-heading transaction-heading">
               <div>
-                <h2>Transaksi terakhir</h2>
-                <p>Catatan pengeluaran terbarumu</p>
+                <h2>Transaksi terbaru</h2>
+                <p>Transaksi bulan berjalan.</p>
               </div>
               <button class="text-button" type="button" data-view-link="transactions">Lihat semua <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></button>
             </div>
@@ -224,7 +216,7 @@
               <div class="empty-state hidden" id="empty-transactions">
                 <span class="material-symbols-rounded" aria-hidden="true">receipt_long</span>
                 <strong>Belum ada transaksi</strong>
-                <p>Transaksi yang kamu catat akan muncul di sini.</p>
+                <p>Catat pengeluaran untuk melihat transaksi di sini.</p>
                 <button class="button button-secondary" type="button" data-open-transaction>Catat pengeluaran</button>
               </div>
             </div>
@@ -232,7 +224,7 @@
 
           <section class="panel full-view hidden" id="transactions-view">
             <div class="panel-heading transaction-heading">
-              <div><h2>Semua transaksi</h2><p>Riwayat pengeluaran di bulan ini</p></div>
+              <div><h2>Transaksi bulan ini</h2><p>Daftar transaksi pada bulan berjalan.</p></div>
               <select class="filter-select" id="transaction-filter" aria-label="Filter kategori transaksi">
                 <option value="all">Semua kategori</option>
               </select>
@@ -242,17 +234,17 @@
                 <thead><tr><th>TRANSAKSI</th><th>KATEGORI</th><th>TANGGAL</th><th class="amount-cell">NOMINAL</th></tr></thead>
                 <tbody id="all-transaction-rows"></tbody>
               </table>
-              <div class="empty-state hidden" id="empty-all-transactions"><span class="material-symbols-rounded" aria-hidden="true">receipt_long</span><strong>Belum ada transaksi</strong><p>Coba kategori lain atau catat pengeluaran pertamamu.</p></div>
+              <div class="empty-state hidden" id="empty-all-transactions"><span class="material-symbols-rounded" aria-hidden="true">receipt_long</span><strong>Belum ada transaksi</strong><p>Tidak ada transaksi untuk ditampilkan.</p></div>
             </div>
           </section>
 
           <section class="panel full-view hidden" id="budget-view">
             <div class="panel-heading">
-              <div><h2>Anggaran bulanan</h2><p>Atur batas pengeluaran dan pantau pemakaiannya</p></div>
+              <div><h2>Anggaran bulanan</h2><p>Atur batas pengeluaran dan pantau sisa anggaran bulan ini.</p></div>
               <button class="button button-secondary" type="button" data-edit-budget>Ubah anggaran</button>
             </div>
             <div class="budget-view-content">
-              <div class="budget-view-number"><span>Batas bulanan</span><strong id="budget-view-total">Rp0</strong></div>
+              <div class="budget-view-number"><span>Batas anggaran</span><strong id="budget-view-total">Rp0</strong></div>
               <div class="budget-view-number"><span>Sudah terpakai</span><strong id="budget-view-spent">Rp0</strong></div>
               <div class="budget-view-number"><span>Sisa anggaran</span><strong id="budget-view-remaining">Rp0</strong></div>
               <div class="budget-view-progress"><div class="progress-track"><div class="progress-fill" id="budget-view-fill"></div></div><span id="budget-view-percent">0% terpakai</span></div>
@@ -260,14 +252,14 @@
           </section>
 
           <section class="panel full-view hidden" id="categories-view">
-            <div class="panel-heading"><div><h2>Kategori pengeluaran</h2><p>Rincian pengeluaran berdasarkan kebutuhan mahasiswa</p></div></div>
+            <div class="panel-heading"><div><h2>Kategori pengeluaran</h2><p>Total pengeluaran untuk tiap kategori.</p></div></div>
             <div class="category-grid" id="category-grid"></div>
           </section>
           <section class="panel full-view hidden" id="history-view">
             <div class="panel-heading history-heading">
               <div>
-                <h2>Arsip pengeluaran</h2>
-                <p>Transaksi bulan sebelumnya tersimpan otomatis di sini.</p>
+                <h2>Riwayat bulanan</h2>
+                <p>Arsip dan cetak laporan bulan sebelumnya.</p>
               </div>
               <div class="history-actions">
                 <label class="sr-only" for="history-month">Pilih bulan riwayat</label>
@@ -278,7 +270,7 @@
             <div class="empty-state hidden" id="history-empty">
               <span class="material-symbols-rounded" aria-hidden="true">history</span>
               <strong>Belum ada riwayat bulanan</strong>
-              <p>Pengeluaranmu akan masuk ke sini saat bulan berganti.</p>
+              <p>Riwayat bulan sebelumnya tersedia setelah bulan ditutup.</p>
             </div>
             <div class="history-content hidden" id="history-content">
               <div class="history-report-heading">
@@ -305,7 +297,7 @@
               </div>
             </div>
           </section>
-          <footer class="page-footer"><span>Acumalaka Tracker <span class="brand-dot">.</span> Atur uang, jalani kuliah dengan tenang.</span><span>Data tersimpan di database lokal</span></footer>
+          <footer class="page-footer"><span>Acumalaka Tracker<span class="brand-dot">.</span></span><span>Data tersimpan di database lokal</span></footer>
         </div>
       </main>
     </div>
