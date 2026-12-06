@@ -530,7 +530,10 @@ document.querySelectorAll("[data-view-link]").forEach((button) =>
 function closeMobileMenu() {
   const shell = document.getElementById("app-shell");
   const toggle = document.getElementById("mobile-menu-toggle");
+  const backdrop = document.getElementById("mobile-menu-backdrop");
   shell.classList.remove("mobile-menu-open");
+  document.body.classList.remove("mobile-menu-open");
+  if (backdrop) backdrop.setAttribute("aria-hidden", "true");
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-label", "Buka menu navigasi");
   toggle.title = "Buka menu navigasi";
@@ -539,12 +542,19 @@ function closeMobileMenu() {
 
 document.getElementById("mobile-menu-toggle").addEventListener("click", (event) => {
   const toggle = event.currentTarget;
-  const isOpen = document.getElementById("app-shell").classList.toggle("mobile-menu-open");
+  const shell = document.getElementById("app-shell");
+  const backdrop = document.getElementById("mobile-menu-backdrop");
+  const isOpen = shell.classList.toggle("mobile-menu-open");
+  document.body.classList.toggle("mobile-menu-open", isOpen);
+  if (backdrop) backdrop.setAttribute("aria-hidden", String(!isOpen));
   toggle.setAttribute("aria-expanded", String(isOpen));
   toggle.setAttribute("aria-label", isOpen ? "Tutup menu navigasi" : "Buka menu navigasi");
   toggle.title = isOpen ? "Tutup menu navigasi" : "Buka menu navigasi";
   toggle.innerHTML = materialIcon(isOpen ? "close" : "menu");
 });
+
+document.getElementById("drawer-close").addEventListener("click", closeMobileMenu);
+document.getElementById("mobile-menu-backdrop").addEventListener("click", closeMobileMenu);
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeMobileMenu();

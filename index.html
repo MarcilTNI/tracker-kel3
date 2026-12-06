@@ -49,10 +49,15 @@
 
     <div class="app-shell hidden" id="app-shell">
       <aside class="sidebar" aria-label="Navigasi utama">
-        <a class="brand" href="#" aria-label="Acumalaka Tracker, halaman utama">
-          <span class="brand-mark" aria-hidden="true">A</span>
-          <span class="brand-name">Acumalaka Tracker<span class="brand-dot">.</span></span>
-        </a>
+        <div class="sidebar-header">
+          <a class="brand" href="#" aria-label="Acumalaka Tracker, halaman utama">
+            <span class="brand-mark" aria-hidden="true">A</span>
+            <span class="brand-name">Acumalaka Tracker<span class="brand-dot">.</span></span>
+          </a>
+          <button class="icon-button drawer-close" id="drawer-close" type="button" aria-label="Tutup menu navigasi">
+            <span class="material-symbols-rounded" aria-hidden="true">close</span>
+          </button>
+        </div>
 
         <div class="sidebar-label">MENU UTAMA</div>
         <nav class="main-nav" id="primary-navigation">
@@ -87,9 +92,13 @@
             </div>
             <span class="profile-more material-symbols-rounded" aria-hidden="true">settings</span>
           </button>
-          <button class="button button-secondary mobile-logout-button" data-logout type="button">Keluar dari akun</button>
+          <button class="button button-secondary sidebar-logout-button" data-logout type="button">
+            <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+            Keluar dari akun
+          </button>
         </div>
       </aside>
+      <button class="mobile-menu-backdrop" id="mobile-menu-backdrop" type="button" aria-label="Tutup menu navigasi" tabindex="-1" aria-hidden="true"></button>
 
       <main class="main-content">
         <header class="topbar">

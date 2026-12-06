@@ -57,6 +57,7 @@
 body {
   margin: 0;
   min-width: 320px;
+  overflow-x: hidden;
   background: var(--page);
 }
 button,
@@ -97,9 +98,22 @@ select option {
   letter-spacing: -0.55px;
   text-decoration: none;
 }
+.sidebar-header {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 56px;
+}
+.sidebar-header .brand {
+  min-width: 0;
+  margin-bottom: 0;
+}
+.drawer-close {
+  display: none;
+  flex: 0 0 34px;
+  margin-left: auto;
+}
 .brand {
   padding: 0 8px;
-  margin-bottom: 56px;
 }
 .brand-name {
   white-space: nowrap;
@@ -171,6 +185,18 @@ select option {
 }
 .sidebar-bottom {
   margin-top: auto;
+}
+.sidebar-logout-button {
+  width: 100%;
+  min-height: 40px;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.sidebar-logout-button .material-symbols-rounded {
+  font-size: 17px;
 }
 .sidebar-tip {
   position: relative;
@@ -287,7 +313,8 @@ select option {
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 10px;
+  min-width: 0;
 }
 .account-username {
   color: #58645c;
@@ -295,17 +322,21 @@ select option {
   font-weight: 700;
 }
 .logout-button {
-  min-height: 33px;
-  padding: 0 10px;
-  font-size: 10px;
+  display: none;
 }
 .month-chip {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 33px;
+  padding: 0 10px;
+  border: 1px solid #edf0ed;
+  border-radius: 9px;
+  background: #fff;
   color: #636e66;
   font-size: 11px;
   font-weight: 600;
+  white-space: nowrap;
 }
 .calendar-icon {
   color: #86928a;
@@ -348,6 +379,9 @@ select option {
   display: none;
 }
 .mobile-logout-button {
+  display: none;
+}
+.mobile-menu-backdrop {
   display: none;
 }
 .page-wrap {
@@ -1637,9 +1671,14 @@ td.amount-cell,
     align-items: center;
     padding: 24px 9px 15px;
   }
-  .brand {
-    padding: 0;
+  .sidebar-header {
+    width: 100%;
+    justify-content: center;
     margin-bottom: 45px;
+  }
+  .sidebar-header .brand {
+    padding: 0;
+    margin: 0;
   }
   .brand > span:not(.brand-mark),
   .sidebar-label,
@@ -1665,19 +1704,54 @@ td.amount-cell,
   .sidebar {
     display: none;
     position: fixed;
-    inset: 104px 12px auto;
+    inset: 0 auto 0 0;
     z-index: 20;
-    width: auto;
-    max-height: calc(100dvh - 116px);
+    width: min(286px, calc(100vw - 54px));
+    max-width: calc(100vw - 54px);
+    height: 100dvh;
+    max-height: 100dvh;
     overflow-y: auto;
+    overflow-x: hidden;
     align-items: stretch;
-    padding: 18px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
+    padding: 18px 16px;
+    border: 0;
+    border-right: 1px solid var(--line);
+    border-radius: 0;
     box-shadow: 0 16px 40px rgba(28, 48, 66, 0.18);
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
   }
   .app-shell.mobile-menu-open .sidebar {
     display: flex;
+    transform: translateX(0);
+  }
+  .sidebar-header {
+    width: 100%;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 24px;
+  }
+  .sidebar-header .brand {
+    display: none;
+  }
+  .drawer-close {
+    display: grid;
+  }
+  .mobile-menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+    width: 100%;
+    height: 100dvh;
+    padding: 0;
+    border: 0;
+    background: rgba(15, 23, 42, 0.48);
+  }
+  .app-shell.mobile-menu-open .mobile-menu-backdrop {
+    display: block;
+  }
+  body.mobile-menu-open {
+    overflow: hidden;
   }
   .sidebar-label {
     display: block;
@@ -1695,6 +1769,7 @@ td.amount-cell,
   }
   .sidebar-bottom {
     display: flex;
+    flex-direction: column;
     margin-top: 16px;
     padding-top: 14px;
     border-top: 1px solid var(--line);
@@ -1702,23 +1777,22 @@ td.amount-cell,
   .sidebar-tip {
     display: none;
   }
-  .mobile-logout-button {
-    display: inline-flex;
-    width: 100%;
-    justify-content: center;
-    margin-top: 10px;
-  }
   .profile {
     width: 100%;
+    padding: 12px 5px 0;
+  }
+  .sidebar-logout-button {
+    display: flex;
   }
   .main-content {
     margin-left: 0;
   }
   .topbar {
     height: auto;
-    min-height: 59px;
-    flex-wrap: wrap;
-    gap: 8px;
+    min-height: 112px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34px;
+    gap: 8px 10px;
     padding: 10px 12px;
   }
   .mobile-brand {
@@ -1750,15 +1824,17 @@ td.amount-cell,
   }
   .topbar-right {
     width: 100%;
-    justify-content: space-between;
-    gap: 5px;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(48px, 1fr) minmax(96px, auto) 32px 32px 32px;
+    align-items: center;
+    gap: 6px;
   }
   .account-username {
     order: 1;
-    flex: 0 1 27%;
-    display: block;
     min-width: 0;
-    max-width: 27%;
+    max-width: 100%;
+    display: block;
     margin-right: auto;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1766,8 +1842,11 @@ td.amount-cell,
   }
   .month-chip {
     order: 2;
-    flex: 0 0 auto;
+    min-width: 0;
+    min-height: 32px;
     gap: 4px;
+    justify-content: center;
+    padding: 0 7px;
     font-size: 9px;
     white-space: nowrap;
   }
