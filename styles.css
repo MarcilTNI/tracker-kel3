@@ -20,6 +20,15 @@
   --accent-hover: #f3f7fb;
   --focus-ring: rgba(20, 93, 160, 0.1);
   --brand-dot: #145da0;
+  --status-safe-bg: #eaf2fa;
+  --status-safe-text: #145da0;
+  --status-safe-dot: #347db5;
+  --status-warning-bg: #fff4e7;
+  --status-warning-text: #9a5d12;
+  --status-warning-dot: #c9821d;
+  --status-danger-bg: #fff0ee;
+  --status-danger-text: #b83f35;
+  --status-danger-dot: #c94c41;
 }
 
 * {
@@ -485,8 +494,8 @@ h1 {
   margin-left: auto;
   padding: 5px 8px;
   border-radius: 20px;
-  background: #eaf2fa;
-  color: #145da0;
+  background: var(--status-safe-bg);
+  color: var(--status-safe-text);
   font-size: 9px;
   font-weight: 700;
 }
@@ -497,19 +506,22 @@ h1 {
   border-radius: 50%;
   background: #4a8ac1;
 }
+.status-indicator i {
+  background: var(--status-safe-dot);
+}
 .summary-card.is-warning .status-indicator {
-  background: #fff4e7;
-  color: #c07d29;
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
 }
 .summary-card.is-warning .status-indicator i {
-  background: #e5a144;
+  background: var(--status-warning-dot);
 }
 .summary-card.is-danger .status-indicator {
-  background: #fff0ee;
-  color: #c75247;
+  background: var(--status-danger-bg);
+  color: var(--status-danger-text);
 }
 .summary-card.is-danger .status-indicator i {
-  background: #d45a4e;
+  background: var(--status-danger-dot);
 }
 .summary-value {
   margin: 13px 0 7px;
@@ -635,10 +647,10 @@ h1 {
     background 0.2s;
 }
 .progress-fill.warning {
-  background: #e1a24b;
+  background: var(--status-warning-dot);
 }
 .progress-fill.danger {
-  background: #d45a4e;
+  background: var(--status-danger-dot);
 }
 .progress-legend {
   display: flex;
@@ -676,17 +688,17 @@ h1 {
   margin-top: 21px;
   padding: 10px 11px;
   border-radius: 7px;
-  background: #f1f7f1;
-  color: #67816b;
+  background: var(--status-safe-bg);
+  color: var(--status-safe-text);
   font-size: 9px;
 }
 .spending-note.warning {
-  background: #fff7eb;
-  color: #a87836;
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
 }
 .spending-note.danger {
-  background: #fff1ef;
-  color: #ae5c54;
+  background: var(--status-danger-bg);
+  color: var(--status-danger-text);
 }
 .note-icon {
   font-size: 13px;
@@ -1198,6 +1210,26 @@ input:focus {
   white-space: nowrap;
   clip-path: inset(50%);
 }
+
+.summary-value,
+.positive-pill,
+.progress-copy strong,
+.progress-copy b,
+.progress-percent,
+.progress-legend b,
+.category-count,
+.category-amount,
+.category-card-copy span,
+td:nth-child(3),
+td.amount-cell,
+.budget-view-number strong,
+.budget-view-progress,
+.month-chip,
+.history-report-heading h3,
+.history-count,
+.history-category-row strong {
+  font-variant-numeric: tabular-nums;
+}
 .auth-page {
   min-height: 100vh;
   display: grid;
@@ -1296,6 +1328,15 @@ input:focus {
   --accent-hover: #202f3b;
   --focus-ring: rgba(117, 181, 236, 0.16);
   --brand-dot: #75b5ec;
+  --status-safe-bg: #1e3850;
+  --status-safe-text: #b4dcfa;
+  --status-safe-dot: #75b5ec;
+  --status-warning-bg: #3b3021;
+  --status-warning-text: #f0cb8b;
+  --status-warning-dot: #e1a24b;
+  --status-danger-bg: #402927;
+  --status-danger-text: #f3b0a7;
+  --status-danger-dot: #e87569;
 }
 
 [data-theme="dark"] body,
@@ -1387,6 +1428,13 @@ input:focus {
   background: #202d37;
   color: #e1e9ef;
 }
+[data-theme="dark"] .button-primary {
+  background: #145da0;
+  color: #fff;
+}
+[data-theme="dark"] .button-primary:hover {
+  background: #104d84;
+}
 [data-theme="dark"] select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b4c0ca' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
@@ -1410,42 +1458,34 @@ input:focus {
   background: #75b5ec;
 }
 [data-theme="dark"] .progress-fill.warning {
-  background: #e1a24b;
+  background: var(--status-warning-dot);
 }
 [data-theme="dark"] .progress-fill.danger {
-  background: #e87569;
+  background: var(--status-danger-dot);
 }
 [data-theme="dark"] .spending-note {
-  background: #1d3440;
-  color: #a9d7f6;
+  background: var(--status-safe-bg);
+  color: var(--status-safe-text);
 }
 [data-theme="dark"] .spending-note.warning {
-  background: #3b3021;
-  color: #edc17d;
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
 }
 [data-theme="dark"] .spending-note.danger {
-  background: #402927;
-  color: #f0a39a;
+  background: var(--status-danger-bg);
+  color: var(--status-danger-text);
 }
 [data-theme="dark"] .status-indicator {
-  background: #203a31;
-  color: #91d2a1;
+  background: var(--status-safe-bg);
+  color: var(--status-safe-text);
 }
 [data-theme="dark"] .summary-card.is-warning .status-indicator {
-  background: #3b3021;
-  color: #edc17d;
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
 }
 [data-theme="dark"] .summary-card.is-danger .status-indicator {
-  background: #402927;
-  color: #f0a39a;
-}
-[data-theme="dark"] .positive-pill {
-  background: #203a31;
-  color: #91d2a1;
-}
-[data-theme="dark"] .status-indicator {
-  background: #1e3850;
-  color: #a7d5fa;
+  background: var(--status-danger-bg);
+  color: var(--status-danger-text);
 }
 [data-theme="dark"] .positive-pill {
   background: #1e3850;
